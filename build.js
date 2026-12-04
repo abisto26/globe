@@ -2,20 +2,24 @@
 const fs = require('fs');
 const rd = f => fs.readFileSync(f, 'utf8');
 const config = JSON.parse(rd('site.config.json')); // convexUrl: the leaderboard's Convex deployment
-const DESC = 'Globe by Abisto — a free geography game: flags, countries, capitals and cities. Three lives, no sign-up, English, French and Arabic.';
+const TITLE = 'Globe: Free Flags, Capitals &amp; Countries Map Quiz | Abisto26';
+const DESC = 'Free geography game: guess world flags, find countries on the map, name capitals and cities. No sign-up, on phone and computer, in English, French, Russian and Arabic.';
+const PAGE = 'https://abisto26.com/globe/';
+const GAME_LD = JSON.stringify({ '@context': 'https://schema.org', '@type': ['VideoGame', 'WebApplication'], name: 'Globe by Abisto', alternateName: ['العالم مع Abisto', 'Глобус'], url: PAGE, description: DESC, image: PAGE + 'icons/share.png', genre: ['Geography quiz', 'Trivia', 'Educational'], gamePlatform: 'Web browser', applicationCategory: 'GameApplication', operatingSystem: 'Any', inLanguage: ['en', 'fr', 'ru', 'ar'], isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: 'Abisto', alternateName: 'Abisto26', url: 'https://abisto26.com/' }, keywords: 'flags quiz, capitals quiz, countries map game, world map quiz, geography game' });
 const head = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Globe by Abisto</title>
+<title>${TITLE}</title>
 <meta name="description" content="${DESC}">
 <meta name="theme-color" content="#8fc6ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c3a5e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Globe by Abisto">
+<meta property="og:title" content="${TITLE}">
+<meta property="og:url" content="${PAGE}">
 <meta property="og:description" content="${DESC}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="icons/share.png">
+<meta property="og:image" content="${PAGE}icons/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -23,7 +27,8 @@ const head = `<!doctype html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Globe">
-<link rel="canonical" href="https://abisto26.com/globe/">
+<link rel="canonical" href="${PAGE}">
+<script type="application/ld+json">${GAME_LD}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Abisto26","item":"https://abisto26.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://abisto26.com/#games"},{"@type":"ListItem","position":3,"name":"Globe","item":"https://abisto26.com/globe/"}]}</script>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
